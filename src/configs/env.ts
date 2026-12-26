@@ -8,9 +8,7 @@ const env = createEnv({
         ...process.env,
         ...import.meta.env,
     },
-    extends: [
-        viteServer,
-    ],
+    extends: [viteServer],
     define: {
         VITE_VERSION: z.string().min(5),
     },

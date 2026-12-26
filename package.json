@@ -17,11 +17,14 @@
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@apst/biome": "~0.3.2",
-        "@apst/tsconfig": "~0.3.0",
-        "@biomejs/biome": "^2.5.15",
+        "@apst/oxfmt": "~0.2.0",
+        "@apst/oxlint": "~0.5.0",
+        "@apst/tsconfig": "^1.0.0",
         "@types/node": "^26.6.5",
-        "typescript": "^7.0.2",
+        "oxfmt": "~0.84.0",
+        "oxlint": "^1.99.0",
+        "tsrs": "^7.1.0",
+        "typescript": "^7.1.2",
         "vite": "^8.3.4",
         "vite-plugin-mkcert": "^2.1.0"
     }

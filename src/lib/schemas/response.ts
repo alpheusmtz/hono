@@ -54,8 +54,8 @@ type CreateJsonResponseErrorSchemaOptions = Format<
 >;
 
 /**
- * Function to create a JSON response error schema
- * with specified code, path and message types.
+ * Function to create a JSON response error schema with specified code, path and
+ * message types.
  */
 const createJsonResponseErrorSchema = ({
     code = z.string(),

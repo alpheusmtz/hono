@@ -26,5 +26,5 @@ const onErrorHandler = (options: OnErrorHandlerOptions) => {
     };
 };
 
-export type { OnErrorHandlerOptions };
+export type { OnErrorHandlerOptions } from "@jderstd/hono/on-error";
 export { onErrorHandler };
