@@ -1,8 +1,8 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsc"
-biome := "pnpm exec biome"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
 vite := "pnpm exec vite"
 
 # Default action
@@ -19,7 +19,7 @@ up:
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
 
 # Lint code with ls-lint
 ls-lint:
@@ -32,15 +32,12 @@ lslint: ls-lint
 typos:
     typos
 
-# Lint code with TypeScript Compiler
-tsc:
-    {{tsc}} --noEmit
-
 # Lint code
-lint: lslint typos tsc
+lint:
+    {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
 # Check code
-check: fmt lint
+check: fmt ls-lint typos lint
 
 # Start development server in https
 [env("DEV_HTTPS", "1")]

@@ -1,7 +1,7 @@
 import type { Info } from "#/modules/info/schemas";
 
-import { createJsonResponse } from "@jderstd/hono/response";
 import { describeRoute, resolver } from "@jderstd/hono-openapi";
+import { createJsonResponse } from "@jderstd/hono/response";
 import { Hono } from "hono";
 
 import { createJsonSuccessResponseSchema } from "#/lib/schemas/response";

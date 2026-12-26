@@ -1,9 +1,9 @@
-import { createJsonResponse } from "@jderstd/hono/response";
 import {
     describeRoute,
     openAPIRouteHandler,
     resolver,
 } from "@jderstd/hono-openapi";
+import { createJsonResponse } from "@jderstd/hono/response";
 import { Scalar } from "@scalar/hono-api-reference";
 import { Hono } from "hono";
 

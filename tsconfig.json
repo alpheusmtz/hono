@@ -4,12 +4,8 @@
         "target": "esnext",
         "module": "esnext",
         "paths": {
-            "#/*": [
-                "./src/*"
-            ]
+            "#/*": ["./src/*"]
         }
     },
-    "include": [
-        "./src/**/*"
-    ]
+    "include": ["./src/**/*"]
 }

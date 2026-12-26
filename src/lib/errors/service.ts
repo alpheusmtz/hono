@@ -6,14 +6,16 @@ import { createJsonResponse } from "@jderstd/hono/response";
 /**
  * ServiceError is a custom error class for service-related errors.
  *
- * It extends the built-in Error class and provides methods to set status, code, path, and message.
+ * It extends the built-in Error class and provides methods to set status, code,
+ * path, and message.
  */
 class ServiceError extends Error {
+    public override name: string = "ServiceError";
     protected status: StatusCode = 500;
     protected code: string = "unknown";
     protected path: string[] = [];
 
-    public setStatus(status: StatusCode): ServiceError {
+    public setStatus(status: StatusCode): this {
         this.status = status;
         return this;
     }
@@ -22,7 +24,7 @@ class ServiceError extends Error {
         return this.status;
     }
 
-    public setCode(code: string): ServiceError {
+    public setCode(code: string): this {
         this.code = code;
         return this;
     }
@@ -31,7 +33,7 @@ class ServiceError extends Error {
         return this.code;
     }
 
-    public setPath(path: string[]): ServiceError {
+    public setPath(path: string[]): this {
         this.path = path;
         return this;
     }
@@ -40,7 +42,7 @@ class ServiceError extends Error {
         return this.path;
     }
 
-    public setMessage(message: string): ServiceError {
+    public setMessage(message: string): this {
         this.message = message;
         return this;
     }
@@ -60,9 +62,7 @@ class ServiceError extends Error {
     public toJsonResponse(): Response {
         return createJsonResponse({
             status: this.getStatus(),
-            errors: [
-                this.toJsonResponseError(),
-            ],
+            errors: [this.toJsonResponseError()],
         });
     }
 }
